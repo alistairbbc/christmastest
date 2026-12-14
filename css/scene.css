@@ -1,0 +1,167 @@
+/* Every hotspot animates around its own box. Placement lives on a parent <g>. */
+.layer .hotspot, .layer .hotspot * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hotspot { cursor: pointer; outline: none; }
+.hotspot:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 6px;
+  filter: drop-shadow(0 0 8px #ffd54a);
+}
+
+.star {
+  fill: #fff;
+  opacity: .9;
+  animation: starTwinkle 5s ease-in-out infinite;
+}
+@keyframes starTwinkle { 50% { opacity: .4; } }
+
+/* ---------- Moon ---------- */
+.moon .halo { opacity: .4; transition: opacity .4s, transform .4s; }
+.moon:is(:hover, :focus-visible) .halo { opacity: 1; transform: scale(1.3); }
+
+/* ---------- Snowman ---------- */
+.snowman .sbody { transform-origin: 50% 100%; }
+.snowman .hat { transform-origin: 20% 100%; }
+.snowman:is(:hover, :focus-visible) .sbody { animation: wiggle .6s ease-in-out infinite alternate; }
+.snowman:is(:hover, :focus-visible) .hat { animation: hatTip .7s ease-in-out infinite alternate; }
+@keyframes wiggle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes hatTip { from { transform: rotate(0); } to { transform: rotate(-22deg) translate(-6px, -4px); } }
+.snowman.pop .hat { animation: hatPop .9s ease-out; }
+.snowman.pop .nose-c { animation: noseJump .9s ease-out; }
+@keyframes hatPop {
+  0%   { transform: translateY(0) rotate(0); }
+  45%  { transform: translateY(-140px) rotate(200deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+@keyframes noseJump {
+  40%  { transform: translate(18px, -50px) rotate(25deg); }
+  100% { transform: none; }
+}
+
+/* ---------- Pine trees ---------- */
+.pine .tree-body { transform-origin: 50% 100%; }
+.pine:is(:hover, :focus-visible) .tree-body { animation: sway 1s ease-in-out infinite alternate; }
+.pine:is(:hover, :focus-visible) .orn { animation: ornGlow .7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@keyframes ornGlow { from { opacity: .65; transform: scale(1); } to { opacity: 1; transform: scale(1.7); } }
+
+/* ---------- Gingerbread house ---------- */
+.house .win { fill: #6e4a1c; transition: fill .3s; }
+.house:is(:hover, :focus-visible) .win { fill: #ffd86b; }
+.house .puff { opacity: 0; }
+.house:is(:hover, :focus-visible) .puff {
+  animation: puff 2s ease-out infinite;
+  animation-delay: calc(var(--p) * .6s);
+}
+@keyframes puff {
+  0%   { opacity: .8; transform: translate(0, 0) scale(.6); }
+  100% { opacity: 0; transform: translate(30px, -90px) scale(1.8); }
+}
+.house .bulb { opacity: .35; }
+.house.party .bulb { animation: bulbBlink .8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * .12s); }
+.house.party .win { animation: winPulse 1s ease-in-out infinite alternate; animation-delay: calc(var(--i) * .3s); }
+@keyframes bulbBlink { from { opacity: .4; } to { opacity: 1; } }
+@keyframes winPulse { from { fill: #ffd86b; } to { fill: #ffb347; } }
+
+/* ---------- Reindeer ---------- */
+.reindeer .rhead { transform-origin: 20% 90%; }
+.reindeer:is(:hover, :focus-visible) .rhead { animation: tilt .8s ease-in-out infinite alternate; }
+.reindeer:is(:hover, :focus-visible) .nose { fill: #ff1f1f; filter: drop-shadow(0 0 8px #ff4040); }
+@keyframes tilt { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
+.reindeer.hop { animation: hop .9s ease-out; }
+.reindeer.hop .nose { animation: noseFlash .45s ease-in-out 2; filter: drop-shadow(0 0 14px #ff2020); }
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  30%  { transform: translateY(-70px); }
+  60%  { transform: translateY(0); }
+  75%  { transform: translateY(-25px); }
+}
+@keyframes noseFlash { 50% { fill: #ffb3b3; } }
+
+/* ---------- Sleigh ---------- */
+.sleigh:is(:hover, :focus-visible) .sleigh-body { animation: shake .3s linear infinite alternate; }
+.sleigh:is(:hover, :focus-visible) .bells circle { animation: jingle .3s ease-in-out infinite alternate; }
+@keyframes shake { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes jingle { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.sleigh.fly { animation: sleighFly 3.2s ease-in forwards; }
+.sleigh.return { animation: fadeIn .6s ease-out; }
+@keyframes sleighFly {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+  15%  { transform: translate(120px, -60px) rotate(-12deg); }
+  100% { transform: translate(2200px, -650px) rotate(-8deg); opacity: 0; }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Doors ---------- */
+.door .leaf { transform-origin: 0% 50%; transition: transform .5s ease-in; }
+.door .spill { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.door:is(:hover, :focus-visible) .spill { opacity: .6; }
+.door:is(:hover, :focus-visible) .knob { animation: glint .8s ease-in-out infinite alternate; }
+.door.open .leaf { transform: scaleX(.18); }
+.door.open .spill { opacity: .85; }
+@keyframes glint { from { fill: #ffd54a; } to { fill: #fff; } }
+
+/* ---------- Fireplace ---------- */
+.fire .flames { transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite alternate; }
+.fire .glow { opacity: .35; transition: opacity .4s; }
+.fire:is(:hover, :focus-visible) .glow { opacity: .85; }
+.fire:is(:hover, :focus-visible) .flames {
+  filter: brightness(1.35) saturate(1.3);
+  animation-name: flickerBig;
+}
+.fire.crackle .flames { animation: crackle .3s ease-in-out 5 alternate; }
+@keyframes flicker { from { transform: scale(.97, .94); } to { transform: scale(1, 1.06); } }
+@keyframes flickerBig { from { transform: scale(.98, 1.05); } to { transform: scale(1.04, 1.22); } }
+@keyframes crackle { from { transform: scaleY(1); } to { transform: scaleY(1.3); } }
+
+/* ---------- Stockings ---------- */
+.stockings .stocking { transform-origin: 50% 0; }
+.stockings:is(:hover, :focus-visible) .stocking {
+  animation: swing .7s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* ---------- Christmas tree ---------- */
+.tree .light { animation: twinkle 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.tree:is(:hover, :focus-visible) .light { animation-duration: 1.1s; }
+.tree.burst .light { animation: burstLight .5s ease-in-out 3; }
+.tree.burst .star-top { animation: starPulse .8s ease-in-out 2; }
+@keyframes twinkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes burstLight { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(2); } }
+@keyframes starPulse { 50% { transform: scale(1.5) rotate(36deg); filter: drop-shadow(0 0 12px #ffe27a); } }
+
+/* ---------- Presents ---------- */
+.present .lid { transform-origin: 20% 100%; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.present:is(:hover, :focus-visible) .lid { transform: translateY(-6px) rotate(-3deg); }
+.present .inside { opacity: 0; transition: opacity .2s; }
+.present.open .lid { transform: translate(8px, -60px) rotate(-22deg); }
+.present.open .inside { opacity: 1; }
+
+/* ---------- Window ---------- */
+.window .frost { opacity: 0; }
+.window:is(:hover, :focus-visible) .frost { animation: frostTwinkle 1.2s ease-in-out infinite; }
+.window .wsnow, .window .wsleigh { opacity: 0; }
+.window.peek .wsnow { opacity: 1; animation: wFall 1s linear infinite; }
+.window.peek .wsleigh { animation: wSleigh 3.5s linear forwards; }
+@keyframes frostTwinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.3); } }
+@keyframes wFall { from { transform: translateY(0); } to { transform: translateY(90px); } }
+@keyframes wSleigh {
+  0%   { opacity: 1; transform: translate(0, 40px); }
+  100% { opacity: 1; transform: translate(300px, -30px); }
+}
+
+/* ---------- Reduced motion: simple state changes only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .layer, .layer * { animation: none !important; transition: none !important; }
+  .snowman:is(:hover, :focus-visible) .hat { transform: rotate(-22deg); }
+  .pine:is(:hover, :focus-visible) .orn { opacity: 1; fill: #fff; }
+  .reindeer:is(:hover, :focus-visible) .rhead { transform: rotate(-14deg); }
+  .sleigh:is(:hover, :focus-visible) .sleigh-body { transform: rotate(-2deg); }
+  .stockings:is(:hover, :focus-visible) .stocking { transform: rotate(8deg); }
+  .tree:is(:hover, :focus-visible) .light { opacity: 1; }
+  .window:is(:hover, :focus-visible) .frost { opacity: 1; }
+  .house .puff { display: none; }
+}

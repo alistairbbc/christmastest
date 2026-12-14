@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Wonderland</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scene.css">
+</head>
+<body>
+
+<!-- Shared gradients, patterns and clip paths -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050b24"/><stop offset=".55" stop-color="#16295c"/><stop offset="1" stop-color="#4a5fa0"/>
+    </linearGradient>
+    <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d8f2"/>
+    </linearGradient>
+    <radialGradient id="glowGrad">
+      <stop offset="0" stop-color="#ffb347" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow">
+      <stop offset="0" stop-color="#fff8d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stripes" width="60" height="10" patternUnits="userSpaceOnUse">
+      <rect width="30" height="10" fill="#ffffff" opacity=".06"/>
+    </pattern>
+    <clipPath id="winClip"><rect x="-70" y="290" width="140" height="220"/></clipPath>
+  </defs>
+</svg>
+
+<div class="viewport" id="viewport">
+
+  <!-- SKY (parallax 0.2) -->
+  <svg class="layer" data-f="0.2" viewBox="0 0 3600 900">
+    <rect width="3600" height="900" fill="url(#skyGrad)"/>
+    <ellipse cx="1450" cy="300" rx="600" ry="70" fill="#43e8a4" opacity=".1"/><ellipse cx="1400" cy="320" rx="420" ry="40" fill="#43e8a4" opacity=".1"/>
+    <ellipse cx="2800" cy="230" rx="600" ry="70" fill="#7a5cff" opacity=".1"/>
+    <g id="stars"></g>
+    <g transform="translate(430,170)">
+      <g class="hotspot moon" tabindex="0" role="img" aria-label="The moon">
+        <circle class="halo" r="120" fill="url(#moonGlow)"/>
+        <circle r="64" fill="#fff4c4"/>
+        <circle cx="-18" cy="-14" r="12" fill="#eadc9a"/>
+        <circle cx="22" cy="18" r="9" fill="#eadc9a"/>
+        <circle cx="18" cy="-26" r="6" fill="#eadc9a"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- HILLS + VILLAGE (parallax 0.4) -->
+  <svg class="layer" data-f="0.4" viewBox="0 0 3600 900">
+    <path d="M0 640 Q300 500 650 610 T1300 590 T2000 610 T2700 580 T3600 620 L3600 900 L0 900Z" fill="#8fa6d6"/>
+    <path d="M0 700 Q400 600 900 690 T1800 680 T2700 690 T3600 670 L3600 900 L0 900Z" fill="#b6c7e8"/>
+    <g>
+      <g transform="translate(1500,688)"><rect x="-22" y="-30" width="44" height="30" fill="#4a3d6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+      <g transform="translate(1580,694)"><rect x="-22" y="-30" width="44" height="30" fill="#5a3d6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+      <g transform="translate(1670,688)"><rect x="-22" y="-30" width="44" height="30" fill="#3d4a6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+      <g transform="translate(1760,692)"><rect x="-22" y="-30" width="44" height="30" fill="#4a3d6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+      <g transform="translate(2300,682)"><rect x="-22" y="-30" width="44" height="30" fill="#4a3d6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+      <g transform="translate(300,690)"><rect x="-22" y="-30" width="44" height="30" fill="#3d4a6e"/><polygon points="-28,-30 0,-55 28,-30" fill="#f2f6ff"/><rect x="-6" y="-22" width="12" height="12" fill="#ffd66b"/></g>
+    </g>
+  </svg>
+
+  <!-- MID: pines + gingerbread house (parallax 0.7) -->
+  <svg class="layer" data-f="0.7" viewBox="0 0 3600 900">
+    <path d="M0 760 Q300 690 700 740 T1500 730 T2300 740 T3300 720 L3600 720 L3600 900 L0 900Z" fill="#e6eefb"/>
+
+    <g data-tpl="pine" transform="translate(220,750) scale(1.1)"></g>
+    <g data-tpl="pine" transform="translate(560,752) scale(.8)"></g>
+    <g data-tpl="pine" transform="translate(900,748) scale(1.3)"></g>
+
+    <g transform="translate(1300,745)">
+      <g class="hotspot house" data-click="house-lights" tabindex="0" role="button"
+         aria-label="Gingerbread house. Activate to light it up.">
+        <rect x="-130" y="-170" width="260" height="170" rx="6" fill="#a1633a"/>
+        <path d="M-130 -10 H130 M-130 -60 H130" stroke="#8a5230" stroke-width="3"/>
+        <rect x="60" y="-290" width="34" height="80" fill="#7b4426"/>
+        <circle class="puff" style="--p:0" cx="77" cy="-300" r="14" fill="#fff"/>
+        <circle class="puff" style="--p:1" cx="77" cy="-300" r="12" fill="#fff"/>
+        <circle class="puff" style="--p:2" cx="77" cy="-300" r="16" fill="#fff"/>
+        <polygon points="-155,-165 0,-290 155,-165" fill="#7b4426"/>
+        <path d="M-155 -165 L0 -290 L155 -165" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+        <circle class="bulb" style="--i:0" cx="-120" cy="-190" r="7" fill="#ff5252"/>
+        <circle class="bulb" style="--i:1" cx="-80" cy="-226" r="7" fill="#ffd54a"/>
+        <circle class="bulb" style="--i:2" cx="-40" cy="-262" r="7" fill="#42a5f5"/>
+        <circle class="bulb" style="--i:3" cx="0" cy="-288" r="7" fill="#66bb6a"/>
+        <circle class="bulb" style="--i:4" cx="40" cy="-262" r="7" fill="#ff5252"/>
+        <circle class="bulb" style="--i:5" cx="80" cy="-226" r="7" fill="#ffd54a"/>
+        <circle class="bulb" style="--i:6" cx="120" cy="-190" r="7" fill="#42a5f5"/>
+        <rect class="win" style="--i:0" x="-105" y="-135" width="50" height="50" rx="4" stroke="#fff" stroke-width="5"/>
+        <rect class="win" style="--i:1" x="55" y="-135" width="50" height="50" rx="4" stroke="#fff" stroke-width="5"/>
+        <rect x="-30" y="-100" width="60" height="100" rx="6" fill="#fff"/>
+        <rect x="-22" y="-92" width="44" height="92" rx="4" fill="#6b3d1f"/>
+        <circle cx="12" cy="-45" r="4" fill="#ffd54a"/>
+        <circle cx="-110" cy="-30" r="9" fill="#e53935"/><circle cx="-85" cy="-30" r="9" fill="#43a047"/>
+        <circle cx="85" cy="-30" r="9" fill="#ffb300"/><circle cx="110" cy="-30" r="9" fill="#e53935"/>
+        <path d="M-150 0 V-60 q0 -22 -22 -22" fill="none" stroke="#fff" stroke-width="9"/>
+        <path d="M-150 0 V-60 q0 -22 -22 -22" fill="none" stroke="#e53935" stroke-width="9" stroke-dasharray="12 12"/>
+      </g>
+    </g>
+
+    <g data-tpl="pine" transform="translate(1750,748) scale(1)"></g>
+    <g data-tpl="pine" transform="translate(2100,750) scale(1.25)"></g>
+    <g data-tpl="pine" transform="translate(2750,742) scale(.9)"></g>
+    <g data-tpl="pine" transform="translate(3100,745) scale(1.1)"></g>
+  </svg>
+
+  <!-- FRONT: ground, snowmen, reindeer, sleigh, cottage, indoor room (parallax 1.0) -->
+  <svg class="layer" data-f="1" viewBox="0 0 3600 900" role="group" aria-label="Winter wonderland and cozy living room">
+    <!-- ground -->
+    <path d="M0 735 Q400 705 800 730 T1600 725 T2400 735 L2400 900 L0 900Z" fill="url(#snowGrad)"/>
+    <ellipse cx="900" cy="835" rx="280" ry="26" fill="#fff" opacity=".6"/>
+    <ellipse cx="1900" cy="850" rx="320" ry="26" fill="#fff" opacity=".6"/>
+
+    <!-- candy cane lamp posts -->
+    <g transform="translate(120,740)">
+      <line x1="0" y1="0" x2="0" y2="-170" stroke="#fff" stroke-width="12"/>
+      <line x1="0" y1="0" x2="0" y2="-170" stroke="#e53935" stroke-width="12" stroke-dasharray="16 16"/>
+      <path d="M0 -170 q0 -34 -30 -34" fill="none" stroke="#fff" stroke-width="12"/>
+      <path d="M0 -170 q0 -34 -30 -34" fill="none" stroke="#e53935" stroke-width="12" stroke-dasharray="14 14"/>
+    </g>
+    <g transform="translate(1390,742)">
+      <line x1="0" y1="0" x2="0" y2="-170" stroke="#fff" stroke-width="12"/>
+      <line x1="0" y1="0" x2="0" y2="-170" stroke="#e53935" stroke-width="12" stroke-dasharray="16 16"/>
+      <path d="M0 -170 q0 -34 -30 -34" fill="none" stroke="#fff" stroke-width="12"/>
+      <path d="M0 -170 q0 -34 -30 -34" fill="none" stroke="#e53935" stroke-width="12" stroke-dasharray="14 14"/>
+    </g>
+
+    <!-- snowman 1 -->
+    <g transform="translate(620,738)">
+      <g class="hotspot snowman" data-click="snowman-pop" tabindex="0" role="button"
+         aria-label="Snowman. Activate to make his hat pop.">
+        <g class="sbody">
+          <circle cx="0" cy="-50" r="56" fill="#fff"/>
+          <circle cx="0" cy="-130" r="42" fill="#fff"/>
+          <circle cx="0" cy="-190" r="32" fill="#fff"/>
+          <circle cx="-10" cy="-198" r="4" fill="#222"/><circle cx="12" cy="-198" r="4" fill="#222"/>
+          <polygon class="nose-c" points="0,-190 34,-184 0,-180" fill="#ff8a1f"/>
+          <circle cx="0" cy="-140" r="5" fill="#222"/><circle cx="0" cy="-118" r="5" fill="#222"/>
+          <rect x="-34" y="-168" width="68" height="14" rx="6" fill="#e53935"/>
+          <rect x="14" y="-160" width="14" height="44" rx="5" fill="#e53935"/>
+          <path d="M-40 -130 L-95 -160 M-95 -160 l-12 -14 M-95 -160 l-14 6" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M40 -130 L95 -160 M95 -160 l12 -14 M95 -160 l14 6" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g class="hat">
+            <ellipse cx="0" cy="-215" rx="38" ry="7" fill="#222"/>
+            <rect x="-22" y="-262" width="44" height="48" fill="#222"/>
+            <rect x="-22" y="-228" width="44" height="9" fill="#e53935"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- reindeer 1 -->
+    <g transform="translate(900,738)">
+      <g class="hotspot reindeer" data-click="reindeer-nose" tabindex="0" role="button"
+         aria-label="Reindeer with a glowing nose. Activate to make him hop.">
+        <g class="rbody">
+          <rect x="-48" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="-26" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="24" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="46" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <ellipse cx="0" cy="-88" rx="68" ry="38" fill="#a0693a"/>
+          <circle cx="-68" cy="-98" r="9" fill="#fff"/>
+          <path d="M40 -100 L70 -150 L92 -135 L66 -85Z" fill="#a0693a"/>
+          <path d="M-20 -120 Q10 -104 40 -118" fill="none" stroke="#c62828" stroke-width="6"/>
+          <g class="rhead">
+            <circle cx="96" cy="-152" r="25" fill="#a0693a"/>
+            <ellipse cx="78" cy="-168" rx="6" ry="12" fill="#8d5a2b"/>
+            <circle cx="102" cy="-160" r="3.5" fill="#222"/>
+            <circle class="nose" cx="118" cy="-146" r="9" fill="#c62828"/>
+            <path d="M86 -172 L80 -208 M81 -192 L64 -202 M81 -198 L96 -214 M104 -174 L114 -208 M111 -192 L128 -200" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- reindeer 2 (mirrored) -->
+    <g transform="translate(1150,738) scale(0.85)">
+      <g class="hotspot reindeer" data-click="reindeer-nose" tabindex="0" role="button"
+         aria-label="Second reindeer. Activate to make him hop.">
+        <g class="rbody">
+          <rect x="-48" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="-26" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="24" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <rect x="46" y="-62" width="11" height="62" rx="4" fill="#8d5a2b"/>
+          <ellipse cx="0" cy="-88" rx="68" ry="38" fill="#b07a46"/>
+          <circle cx="-68" cy="-98" r="9" fill="#fff"/>
+          <path d="M40 -100 L70 -150 L92 -135 L66 -85Z" fill="#b07a46"/>
+          <path d="M-20 -120 Q10 -104 40 -118" fill="none" stroke="#2e7d32" stroke-width="6"/>
+          <g class="rhead">
+            <circle cx="96" cy="-152" r="25" fill="#b07a46"/>
+            <ellipse cx="78" cy="-168" rx="6" ry="12" fill="#8d5a2b"/>
+            <circle cx="102" cy="-160" r="3.5" fill="#222"/>
+            <circle class="nose" cx="118" cy="-146" r="9" fill="#c62828"/>
+            <path d="M86 -172 L80 -208 M81 -192 L64 -202 M81 -198 L96 -214 M104 -174 L114 -208 M111 -192 L128 -200" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Santa's sleigh -->
+    <g transform="translate(1600,738)">
+      <g class="hotspot sleigh" data-click="sleigh-fly" tabindex="0" role="button"
+         aria-label="Santa's sleigh. Activate to send it flying across the sky.">
+        <g class="sleigh-body">
+          <path d="M-110 5 L100 5 Q135 5 130 -25" stroke="#ffd54a" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <line x1="-60" y1="-10" x2="-60" y2="5" stroke="#ffd54a" stroke-width="6"/>
+          <line x1="60" y1="-10" x2="60" y2="5" stroke="#ffd54a" stroke-width="6"/>
+          <path d="M-100 -20 Q-100 -75 -65 -75 L50 -75 Q95 -75 115 -120 Q125 -50 85 -10 L-80 -10Z" fill="#c62828"/>
+          <path d="M-90 -40 H100" stroke="#ffd54a" stroke-width="4"/>
+          <ellipse cx="-45" cy="-98" rx="40" ry="34" fill="#8d5a2b"/>
+          <path d="M-70 -122 q24 -16 48 0" fill="none" stroke="#5b3a29" stroke-width="6"/>
+          <ellipse cx="36" cy="-84" rx="22" ry="18" fill="#e53935"/>
+          <circle cx="36" cy="-108" r="15" fill="#ffcc99"/>
+          <path d="M21 -114 Q36 -122 51 -114 Q40 -80 28 -98Z" fill="#fff"/>
+          <path d="M21 -116 Q36 -156 54 -116Z" fill="#e53935"/>
+          <circle cx="56" cy="-120" r="6" fill="#fff"/>
+          <g class="bells">
+            <circle cx="122" cy="-112" r="6" fill="#ffd54a"/>
+            <circle cx="132" cy="-96" r="6" fill="#ffd54a"/>
+            <circle cx="134" cy="-78" r="6" fill="#ffd54a"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- snowman 2 -->
+    <g transform="translate(1930,740) scale(.85)">
+      <g class="hotspot snowman" data-click="snowman-pop" tabindex="0" role="button"
+         aria-label="Second snowman. Activate to make his hat pop.">
+        <g class="sbody">
+          <circle cx="0" cy="-50" r="56" fill="#fff"/>
+          <circle cx="0" cy="-130" r="42" fill="#fff"/>
+          <circle cx="0" cy="-190" r="32" fill="#fff"/>
+          <circle cx="-10" cy="-198" r="4" fill="#222"/><circle cx="12" cy="-198" r="4" fill="#222"/>
+          <polygon class="nose-c" points="0,-190 34,-184 0,-180" fill="#ff8a1f"/>
+          <circle cx="0" cy="-140" r="5" fill="#222"/><circle cx="0" cy="-118" r="5" fill="#222"/>
+          <rect x="-34" y="-168" width="68" height="14" rx="6" fill="#43a047"/>
+          <rect x="14" y="-160" width="14" height="44" rx="5" fill="#43a047"/>
+          <path d="M-40 -130 L-95 -160 M-95 -160 l-12 -14 M-95 -160 l-14 6" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M40 -130 L95 -160 M95 -160 l12 -14 M95 -160 l14 6" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g class="hat">
+            <ellipse cx="0" cy="-215" rx="38" ry="7" fill="#3b2a6e"/>
+            <rect x="-22" y="-262" width="44" height="48" fill="#3b2a6e"/>
+            <rect x="-22" y="-228" width="44" height="9" fill="#ffd54a"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- cottage facade -->
+    <g>
+      <rect x="2120" y="430" width="300" height="310" fill="#a8552f"/>
+      <path d="M2120 480 H2420 M2120 530 H2420 M2120 580 H2420 M2120 630 H2420 M2120 680 H2420" stroke="#8c4526" stroke-width="3"/>
+      <rect x="2330" y="320" width="34" height="90" fill="#6b3a22"/>
+      <polygon points="2095,445 2260,320 2425,445" fill="#5b2f1c"/>
+      <path d="M2095 445 L2260 320 L2425 445 L2425 462 L2260 338 L2095 462Z" fill="#fff"/>
+      <g id="eaveLights"></g>
+      <rect x="2140" y="500" width="60" height="70" fill="#ffd86b" stroke="#fff" stroke-width="6"/>
+      <path d="M2170 500 V570 M2140 535 H2200" stroke="#fff" stroke-width="4"/>
+      <rect x="2320" y="500" width="60" height="70" fill="#ffd86b" stroke="#fff" stroke-width="6"/>
+      <path d="M2350 500 V570 M2320 535 H2380" stroke="#fff" stroke-width="4"/>
+    </g>
+    <!-- front door -->
+    <g transform="translate(2262,738)">
+      <g class="hotspot door" data-click="door-toggle" tabindex="0" role="button"
+         aria-label="Front door. Activate to go inside or outside.">
+        <polygon class="spill" points="-42,0 42,0 120,70 -130,70" fill="#ffe9a8"/>
+        <rect class="doorbg" x="-42" y="-190" width="84" height="190" fill="#ffe9a8"/>
+        <g class="leaf">
+          <rect x="-42" y="-190" width="84" height="190" rx="4" fill="#2e7d4f"/>
+          <rect x="-28" y="-172" width="56" height="62" rx="3" fill="#256b42"/>
+          <rect x="-28" y="-98" width="56" height="84" rx="3" fill="#256b42"/>
+          <circle class="knob" cx="28" cy="-90" r="5" fill="#ffd54a"/>
+          <circle cx="0" cy="-140" r="20" fill="none" stroke="#1b5e20" stroke-width="8"/>
+          <circle cx="0" cy="-122" r="6" fill="#e53935"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- INDOOR AREA -->
+    <g id="indoor">
+      <rect x="2400" y="0" width="1200" height="800" fill="#7b2f3a"/>
+      <rect x="2400" y="0" width="1200" height="800" fill="url(#stripes)"/>
+      <rect x="2400" y="770" width="1200" height="30" fill="#4a1c24"/>
+      <rect x="2400" y="800" width="1200" height="100" fill="#8a5a35"/>
+      <path d="M2400 830 H3600 M2400 865 H3600" stroke="#6f4627" stroke-width="3"/>
+      <path d="M2420 60 Q2700 170 3000 60 T3580 60" stroke="#1f7a3a" stroke-width="14" fill="none"/>
+      <path d="M2420 60 Q2700 170 3000 60 T3580 60" stroke="#ffd54a" stroke-width="8" fill="none" stroke-dasharray="2 38" stroke-linecap="round"/>
+      <ellipse cx="3300" cy="850" rx="330" ry="26" fill="#9c2a3c"/>
+      <ellipse cx="3300" cy="850" rx="260" ry="18" fill="none" stroke="#e8c36a" stroke-width="4" stroke-dasharray="10 8"/>
+
+      <!-- interior door -->
+      <g transform="translate(2462,800)">
+        <g class="hotspot door" data-click="door-toggle" tabindex="0" role="button"
+           aria-label="Door back outside. Activate to go outside or inside.">
+          <polygon class="spill" points="-45,0 45,0 130,70 -50,70" fill="#cfe3ff"/>
+          <rect class="doorbg" x="-45" y="-320" width="90" height="320" fill="#cfe3ff"/>
+          <g class="leaf">
+            <rect x="-45" y="-320" width="90" height="320" rx="4" fill="#8b5a2b"/>
+            <rect x="-30" y="-300" width="60" height="120" rx="3" fill="#734a22"/>
+            <rect x="-30" y="-160" width="60" height="140" rx="3" fill="#734a22"/>
+            <circle class="knob" cx="28" cy="-150" r="6" fill="#ffd54a"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- fireplace -->
+      <g transform="translate(2760,0)">
+        <g class="hotspot fire" data-click="fire-crackle" tabindex="0" role="button"
+           aria-label="Fireplace. Activate to make the fire crackle.">
+          <ellipse class="glow" cx="0" cy="640" rx="400" ry="300" fill="url(#glowGrad)" pointer-events="none"/>
+          <rect x="-135" y="400" width="270" height="400" fill="#7a5a4a"/>
+          <path d="M-135 450 H135 M-135 500 H135 M-135 550 H135 M-135 600 H135 M-135 650 H135 M-135 700 H135 M-135 750 H135" stroke="#5e4337" stroke-width="3"/>
+          <rect x="-165" y="376" width="330" height="30" rx="4" fill="#5b3a29"/>
+          <rect x="-88" y="540" width="176" height="260" fill="#1b0f0d"/>
+          <rect x="-70" y="780" width="140" height="18" rx="8" fill="#5b3a29"/>
+          <g class="flames">
+            <path d="M-60 780 Q-80 690 -26 630 Q-14 690 8 672 Q30 632 20 596 Q86 690 56 780Z" fill="#ff7a1a"/>
+            <path d="M-30 780 Q-44 720 -6 684 Q4 724 18 712 Q40 740 30 780Z" fill="#ffd13d"/>
+          </g>
+        </g>
+      </g>
+      <!-- stockings -->
+      <g transform="translate(2760,408)">
+        <g class="hotspot stockings" tabindex="0" role="img" aria-label="Three Christmas stockings">
+          <g transform="translate(-100,0)"><g class="stocking" style="--d:0s"><path d="M-12 0 L12 0 L12 45 Q32 52 30 70 Q28 84 8 82 Q-12 80 -12 60Z" fill="#e53935"/><rect x="-14" y="-4" width="28" height="14" rx="4" fill="#fff"/></g></g>
+          <g transform="translate(0,0)"><g class="stocking" style="--d:-.3s"><path d="M-12 0 L12 0 L12 45 Q32 52 30 70 Q28 84 8 82 Q-12 80 -12 60Z" fill="#43a047"/><rect x="-14" y="-4" width="28" height="14" rx="4" fill="#fff"/></g></g>
+          <g transform="translate(100,0)"><g class="stocking" style="--d:-.6s"><path d="M-12 0 L12 0 L12 45 Q32 52 30 70 Q28 84 8 82 Q-12 80 -12 60Z" fill="#ffb300"/><rect x="-14" y="-4" width="28" height="14" rx="4" fill="#fff"/></g></g>
+        </g>
+      </g>
+
+      <!-- window -->
+      <g transform="translate(3030,0)">
+        <g class="hotspot window" data-click="window-peek" tabindex="0" role="button"
+           aria-label="Window. Activate to peek outside.">
+          <g clip-path="url(#winClip)">
+            <rect x="-70" y="290" width="140" height="220" fill="#0e1b3d"/>
+            <circle cx="-40" cy="320" r="2" fill="#fff"/><circle cx="30" cy="305" r="2" fill="#fff"/><circle cx="50" cy="350" r="1.5" fill="#fff"/>
+            <path d="M-70 500 Q-20 440 30 480 T70 470 V510 H-70Z" fill="#dce7fa"/>
+            <g class="wsnow" id="wsnow"></g>
+            <g class="wsleigh">
+              <path d="M-100 340 q0-14 10-14 h24 q10 0 14-14 q2 18-12 28Z" fill="#e53935"/>
+              <path d="M-104 344 H-62" stroke="#ffd54a" stroke-width="3"/>
+              <circle cx="-48" cy="336" r="4" fill="#ffd54a"/>
+            </g>
+          </g>
+          <rect x="-76" y="284" width="152" height="232" fill="none" stroke="#f3e6cc" stroke-width="10"/>
+          <path d="M0 290 V510 M-70 400 H70" stroke="#f3e6cc" stroke-width="6"/>
+          <rect x="-92" y="516" width="184" height="14" rx="3" fill="#f3e6cc"/>
+          <path d="M-84 270 L-44 270 Q-64 400 -44 520 L-84 520Z" fill="#b3202e"/>
+          <path d="M84 270 L44 270 Q64 400 44 520 L84 520Z" fill="#b3202e"/>
+          <g transform="translate(-30,330)"><path class="frost" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2Z" fill="#fff"/></g>
+          <g transform="translate(32,430)"><path class="frost" style="animation-delay:-.4s" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2Z" fill="#fff"/></g>
+          <g transform="translate(-20,470)"><path class="frost" style="animation-delay:-.8s" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#fff"/></g>
+        </g>
+      </g>
+
+      <!-- indoor tree -->
+      <g transform="translate(3350,0)">
+        <g class="hotspot tree" data-click="tree-sparkle" tabindex="0" role="button"
+           aria-label="Christmas tree. Activate for a burst of sparkles.">
+          <rect x="-24" y="796" width="48" height="36" fill="#5b3a29"/>
+          <polygon points="0,430 -100,610 100,610" fill="#1f7a3a"/>
+          <polygon points="0,520 -145,715 145,715" fill="#238a40"/>
+          <polygon points="0,620 -190,800 190,800" fill="#28a04a"/>
+          <path d="M-60 590 Q0 570 60 590 M-100 690 Q0 664 100 690 M-140 780 Q0 750 140 780" stroke="#ffd54a" stroke-width="4" fill="none" stroke-dasharray="3 10" stroke-linecap="round"/>
+          <g id="treeLights"></g>
+          <polygon class="star-top" points="0,396 9,420 34,422 14,438 21,462 0,448 -21,462 -14,438 -34,422 -9,420" fill="#ffd54a"/>
+        </g>
+      </g>
+
+      <!-- presents -->
+      <g data-tpl="present" data-x="3190" data-w="76" data-h="62" data-color="#e53935" data-ribbon="#ffd54a"></g>
+      <g data-tpl="present" data-x="3270" data-w="60" data-h="48" data-color="#1e88e5" data-ribbon="#fff"></g>
+      <g data-tpl="present" data-x="3500" data-w="88" data-h="70" data-color="#8e24aa" data-ribbon="#ffd54a"></g>
+      <g data-tpl="present" data-x="3420" data-w="56" data-h="44" data-color="#43a047" data-ribbon="#e53935"></g>
+    </g>
+  </svg>
+</div>
+
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+<div id="fx" class="fx-layer" aria-hidden="true"></div>
+
+<header class="hud-title"><h1>Merry Christmas</h1></header>
+<nav class="areas" aria-label="Scene areas">
+  <button type="button" id="area-outside" class="pill active" aria-pressed="true">Outside</button>
+  <button type="button" id="area-inside" class="pill" aria-pressed="false">Inside</button>
+</nav>
+<button type="button" id="sound-toggle" class="sound" aria-pressed="false">Sound: off (click for music)</button>
+<p id="hint" class="hint">Drag to explore. Click things! Turn on sound for music.</p>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div id="loading" class="loading" role="status">Decking the halls...</div>
+
+<noscript><p class="noscript">This Christmas scene needs JavaScript for panning and surprises. You can still scroll sideways to look around.</p></noscript>
+
+<script src="js/scene.js" defer></script>
+<script src="js/pan.js" defer></script>
+<script src="js/effects.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/snow.js" defer></script>
+<script src="js/hud.js" defer></script>
+<script src="js/hotspots.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
